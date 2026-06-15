@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F7F1E4;
+  color: #1E2A30;
+}
+
+/* Dashed flight-path animation used in the hero route map */
+.route-line {
+  stroke-dasharray: 6 8;
+  animation: dash 18s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+/* Stamp-style perforated edge for postcards */
+.perforated {
+  border: 2px dashed rgba(30, 42, 48, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-line {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
